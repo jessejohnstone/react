@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Simple MPesa Pay</title>
+</head>
+<body>
+  <h2>MPesa Payment</h2>
+
+  <input type="text" id="phone" placeholder="Phone Number (2547...)" /><br><br>
+  <input type="number" id="amount" placeholder="Amount" /><br><br>
+
+  <button onclick="pay()">Pay Now</button>
+
+  <p id="response"></p>
+
+  <script>
+    async function pay() {
+      const phone = document.getElementById("phone").value;
+      const amount = document.getElementById("amount").value;
+
+      const res = await fetch("/stkpush", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, amount })
+      });
+
+      const data = await res.json();
+      document.getElementById("response").innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
